@@ -117,6 +117,8 @@ RUN chroot /opt/ol6-rootfs /bin/bash -c \
 
 FROM scratch
 
+LABEL govpf.fromimage="scratch"
+LABEL govpf.category="build"
 LABEL description="Oracle Linux 6 build environment"
 LABEL maintainer="DevOps"
 
