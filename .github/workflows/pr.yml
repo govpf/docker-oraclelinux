@@ -7,11 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        versions: [8, 11, 17, 21]
-        type: [jdk, jre]
-        os: [alpine, debian]
+        versions: [6]
     env:
-      repo: "govpf/openjdk"
+      repo: "govpf/oraclelinux"
     steps:
 
     - name: Checkout
@@ -24,9 +22,9 @@ jobs:
       uses: docker/build-push-action@v6.15.0
       with:
         context: .
-        file: ./${{ matrix.versions }}/${{ matrix.type }}/${{ matrix.os }}/Dockerfile
+        file: ./${{ matrix.versions }}/Dockerfile
         platforms: linux/amd64
         pull: true
         push: false
         tags: |
-          ${{ env.repo }}:${{ matrix.versions }}-${{ matrix.type }}-${{ matrix.os }}
+          ${{ env.repo }}:${{ matrix.versions }}
